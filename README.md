@@ -1,10 +1,26 @@
-# ygo-deck — Yu-Gi-Oh! Deck Building Skill for Qwen Code / Claude Code
+# ygo-deck — Yu-Gi-Oh! deck analysis skill
 
-Data-driven Yu-Gi-Oh! (OCG) deck building, analysis, and optimization. Build competitive decks using consensus from historical deck databases, verify with quantitative checks, and compare against the current meta.
+**Completed: two reproducible deck-analysis examples.** Compare opening-hand odds for a synthetic 40-card deck, then check a real KONAMI structure deck and see when a search can preserve a hand trap. This scope does not certify tournament legality, find optimal ratios, or validate a Combo line.
 
-> **Works with both Qwen Code and Claude Code.** Uses the same `SKILL.md` format.
+## Try the two examples first
 
-## Quickstart
+Clone and run from the repository root with Python 3.8+ (standard library only). No skill installation, model, account or card database is needed for the examples. The second command fetches only the official Japanese SD47 product page over HTTPS.
+
+```sh
+git clone https://github.com/ZisIsNotZis/ydkskill.git
+cd ydkskill
+python -X utf8 examples/opening-swap/check.py
+python -X utf8 examples/sd47/check_source.py
+```
+
+- [Synthetic 40-card opening](examples/opening-swap/README.md): `RECOMMEND: replace one I01 with one S05; keep I02 unchanged.` Only one of the three tested swaps meets both stated thresholds. Two swaps are a runnable negative control.
+- [Official SD47 Blue-Eyes structure deck](examples/sd47/README.md): `Main=40 Extra=10 Side=0 (boxed deck only)`. Review the linked card details for the choice between reaching True Light and keeping a hand trap. The script checks counts and source anchors, not effects or play sequences; raw official HTML is not shipped.
+
+[Completion and verification scope](COMPLETION.md) · [Full skill instructions](skills/ygo-deck/SKILL.md). `ydkskill` analyzes ratios and role tradeoffs; [`ygoskill` Combo validation](https://github.com/ZisIsNotZis/ygoskill/blob/1208980/ygo/card/combo/validate/SKILL.md) checks a specific play sequence, its costs and timing.
+
+## Optional: use the broader skill
+
+The examples above do not exercise the full YGOPro-backed workflows below. Qwen Code and Claude Code use the same `SKILL.md` format.
 
 ### 1. Install the Skill
 
